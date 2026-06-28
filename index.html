@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gimon's — Modern Bengali Comfort Food, Inspired by Kolkata. Ektu Jhaal. Onekta Bhalobasha." />
+  <meta name="theme-color" content="#F3E7D1" />
+  <title>Gimon's — Ektu Jhaal. Onekta Bhalobasha.</title>
+
+  <!-- Favicon SVG -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23832020'/><text y='22' x='4' font-size='18' font-weight='900' fill='%23F3E7D1' font-family='serif'>G</text></svg>" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis CDN -->
+  <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+</head>
+<body>
+
+<!-- PAGE TRANSITION OVERLAY -->
+<div class="page-transition" aria-hidden="true"></div>
+
+<!-- CURSOR -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- HOVER LIGHT -->
+<div class="hover-light" aria-hidden="true"></div>
+
+<!-- ════════════════════════════════════════════════════════
+     NAVIGATION
+     ════════════════════════════════════════════════════════ -->
+<nav class="site-nav" role="navigation" aria-label="Main navigation">
+  <a href="#hero" class="nav-logo" aria-label="Gimon's — Home" style="display: flex; align-items: center; gap: 10px;">
+    <img src="assets/logo.jpg" alt="Gimon's Logo" class="nav-logo-img" style="height: 40px; width: 40px; border-radius: 4px; object-fit: cover;" />
+    <div style="display: flex; flex-direction: column;">
+      <span class="nav-logo-main">GIMON'S<sup>®</sup></span>
+      <span class="nav-tagline">Ektu Jhaal. Onekta Bhalobasha.</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#story">Story</a></li>
+    <li><a href="#kathi-roll">Experience</a></li>
+    <li><a href="#craft">Craft</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="https://gimons.tezikaro.com/store" target="_blank" rel="noopener" class="nav-order">Order</a></li>
+  </ul>
+
+  <button class="nav-menu-btn" aria-label="Open menu" id="nav-menu-toggle">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════
+     01 — HERO
+     ════════════════════════════════════════════════════════ -->
+<section id="hero" aria-label="Hero — Ektu Jhaal. Onekta Bhalobasha.">
+
+  <!-- Canvas for floating dust -->
+  <canvas id="dust-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sidebar -->
+  <aside class="hero-sidebar ch-sidebar" aria-hidden="true">
+    <span class="ch-num">01</span>
+    <span class="ch-line"></span>
+    <span class="ch-name">Chapter</span>
+  </aside>
+
+  <!-- Content -->
+  <div class="hero-content">
+    <div class="hero-logo-block">
+      <img src="assets/logo.jpg" alt="Gimon's Logo" class="hero-logo-img" style="height: 120px; width: 120px; border-radius: 50%; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); object-fit: cover;" />
+      <div class="hero-brand">
+        GIMON'S<sup>®</sup>
+      </div>
+      <span class="hero-brand-sub">Ektu Jhaal. Onekta Bhalobasha.</span>
+    </div>
+
+    <h1 class="hero-tagline">
+      EKTU<br>
+      JHAAL.<br>
+      ONEKTA<br>
+      BHALO&shy;BASHA.
+    </h1>
+
+    <p class="hero-desc">Modern Bengali Comfort Food<br>Inspired by Kolkata.</p>
+
+    <a href="#kathi-roll" class="hero-cta" aria-label="Explore Gimon's">
+      Explore
+      <span class="cta-circle" aria-hidden="true">↓</span>
+    </a>
+
+    <div class="hero-scroll-indicator" aria-hidden="true">
+      <span class="scroll-dash"></span>
+      <span>Scroll to Begin</span>
+      <span class="scroll-btn">↓</span>
+    </div>
+  </div>
+
+  <!-- Kolkata Cityscape Illustration -->
+  <div class="hero-illustration" aria-hidden="true">
+    <div class="hero-illo-wrap">
+      <!-- Kolkata Sketch SVG — Howrah Bridge + Tram + Yellow Taxi + Tea Stall + Victorian Buildings -->
+      <svg class="hero-illo-svg" viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg"
+           role="img" aria-label="Kolkata cityscape illustration">
+        <defs>
+          <filter id="inkBlur">
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+
+        <!-- Sky / background wash -->
+        <rect width="900" height="700" fill="#F3E7D1" opacity="0"/>
+
+        <!-- ── HOWRAH BRIDGE (background) ── -->
+        <g stroke="#2c1a0e" stroke-width="1" fill="none" filter="url(#inkBlur)" opacity="0.6">
+          <!-- Main bridge towers -->
+          <line x1="420" y1="140" x2="420" y2="480" class="ink-path" stroke-width="2.5"/>
+          <line x1="650" y1="140" x2="650" y2="480" class="ink-path" stroke-width="2.5"/>
+          <!-- Tower cross bracing -->
+          <line x1="420" y1="150" x2="650" y2="150" class="ink-path"/>
+          <line x1="420" y1="200" x2="650" y2="200" class="ink-path"/>
+          <line x1="420" y1="250" x2="650" y2="250" class="ink-path"/>
+          <!-- Suspension cables from towers -->
+          <path d="M420 160 Q440 280 460 390" class="ink-path" stroke-width="0.8"/>
+          <path d="M420 160 Q430 260 440 360" class="ink-path" stroke-width="0.8"/>
+          <path d="M420 160 Q480 300 520 400" class="ink-path" stroke-width="0.8"/>
+          <path d="M650 160 Q630 280 610 390" class="ink-path" stroke-width="0.8"/>
+          <path d="M650 160 Q640 260 630 360" class="ink-path" stroke-width="0.8"/>
+          <path d="M650 160 Q600 300 560 400" class="ink-path" stroke-width="0.8"/>
+          <!-- Bridge deck -->
+          <line x1="380" y1="440" x2="700" y2="440" class="ink-path" stroke-width="3"/>
+          <line x1="380" y1="450" x2="700" y2="450" class="ink-path" stroke-width="1"/>
+          <!-- Bridge vertical rods -->
+          <line x1="440" y1="160" x2="440" y2="440" class="ink-path" stroke-width="0.6"/>
+          <line x1="460" y1="160" x2="460" y2="440" class="ink-path" stroke-width="0.6"/>
+          <line x1="480" y1="170" x2="480" y2="440" class="ink-path" stroke-width="0.6"/>
+          <line x1="500" y1="175" x2="500" y2="440" class="ink-path" stroke-width="0.6"/>
+          <line x1="520" y1="178" x2="520" y2="440" class="ink-path" stroke-width="0.6"/>
+          <line x1="540" y1="175" x2="540" y2="440" class="ink-path" stroke-width="0.6"/>
+          <line x1="560" y1="170" x2="560" y2="440" class="ink-path" stroke-width="0.6"/>
+          <line x1="580" y1="163" x2="580" y2="440" class="ink-path" stroke-width="0.6"/>
+          <line x1="600" y1="160" x2="600" y2="440" class="ink-path" stroke-width="0.6"/>
+          <line x1="620" y1="160" x2="620" y2="440" class="ink-path" stroke-width="0.6"/>
+          <line x1="640" y1="160" x2="640" y2="440" class="ink-path" stroke-width="0.6"/>
+          <!-- Tower detail cross patterns -->
+          <line x1="420" y1="150" x2="450" y2="200" class="ink-path" stroke-width="0.7"/>
+          <line x1="450" y1="150" x2="420" y2="200" class="ink-path" stroke-width="0.7"/>
+          <line x1="420" y1="200" x2="450" y2="250" class="ink-path" stroke-width="0.7"/>
+          <line x1="450" y1="200" x2="420" y2="250" class="ink-path" stroke-width="0.7"/>
+          <line x1="620" y1="150" x2="650" y2="200" class="ink-path" stroke-width="0.7"/>
+          <line x1="650" y1="150" x2="620" y2="200" class="ink-path" stroke-width="0.7"/>
+        </g>
+
+        <!-- ── HOOGHLY RIVER ── -->
+        <g opacity="0.25">
+          <path d="M350 480 Q500 470 700 475 Q750 476 800 478" stroke="#2c1a0e" stroke-width="0.8" fill="none" class="ink-path"/>
+          <path d="M340 490 Q500 485 700 488 Q760 489 800 491" stroke="#2c1a0e" stroke-width="0.6" fill="none" class="ink-path"/>
+          <path d="M350 500 Q500 496 700 499" stroke="#2c1a0e" stroke-width="0.5" fill="none" class="ink-path"/>
+        </g>
+
+        <!-- ── VICTORIA MEMORIAL / COLONIAL BUILDING (right bg) ── -->
+        <g stroke="#2c1a0e" stroke-width="0.9" fill="none" opacity="0.45" filter="url(#inkBlur)">
+          <!-- Main dome -->
+          <path d="M720 280 Q740 220 760 280" class="ink-path"/>
+          <line x1="720" y1="280" x2="800" y2="280" class="ink-path"/>
+          <line x1="800" y1="280" x2="800" y2="380" class="ink-path"/>
+          <line x1="720" y1="280" x2="720" y2="380" class="ink-path"/>
+          <!-- Columns -->
+          <line x1="730" y1="280" x2="730" y2="380" class="ink-path" stroke-width="0.6"/>
+          <line x1="745" y1="280" x2="745" y2="380" class="ink-path" stroke-width="0.6"/>
+          <line x1="760" y1="280" x2="760" y2="380" class="ink-path" stroke-width="0.6"/>
+          <line x1="775" y1="280" x2="775" y2="380" class="ink-path" stroke-width="0.6"/>
+          <line x1="790" y1="280" x2="790" y2="380" class="ink-path" stroke-width="0.6"/>
+          <!-- Steps -->
+          <line x1="715" y1="380" x2="805" y2="380" class="ink-path"/>
+          <line x1="710" y1="388" x2="810" y2="388" class="ink-path"/>
+          <!-- Dome spire -->
+          <line x1="740" y1="220" x2="740" y2="200" class="ink-path" stroke-width="0.7"/>
+          <circle cx="740" cy="198" r="3" stroke="#2c1a0e" stroke-width="0.7" fill="none"/>
+        </g>
+
+        <!-- ── OLD BUILDINGS / STREETS ── -->
+        <g stroke="#2c1a0e" stroke-width="0.8" fill="none" opacity="0.4">
+          <!-- Building row left -->
+          <rect x="150" y="310" width="60" height="170" class="ink-path"/>
+          <rect x="155" y="315" width="20" height="30" class="ink-path" stroke-width="0.5"/>
+          <rect x="180" y="315" width="20" height="30" class="ink-path" stroke-width="0.5"/>
+          <rect x="155" y="360" width="20" height="30" class="ink-path" stroke-width="0.5"/>
+          <rect x="180" y="360" width="20" height="30" class="ink-path" stroke-width="0.5"/>
+          <line x1="150" y1="350" x2="210" y2="350" class="ink-path" stroke-width="0.5"/>
+
+          <rect x="215" y="290" width="75" height="190" class="ink-path"/>
+          <rect x="220" y="300" width="25" height="35" class="ink-path" stroke-width="0.5"/>
+          <rect x="255" y="300" width="25" height="35" class="ink-path" stroke-width="0.5"/>
+          <rect x="220" y="348" width="25" height="35" class="ink-path" stroke-width="0.5"/>
+          <rect x="255" y="348" width="25" height="35" class="ink-path" stroke-width="0.5"/>
+          <rect x="220" y="396" width="25" height="35" class="ink-path" stroke-width="0.5"/>
+          <rect x="255" y="396" width="25" height="35" class="ink-path" stroke-width="0.5"/>
+          <!-- Arched windows -->
+          <path d="M222 300 Q232 290 242 300" class="ink-path" stroke-width="0.5"/>
+          <path d="M257 300 Q267 290 277 300" class="ink-path" stroke-width="0.5"/>
+
+          <!-- Street lamp post -->
+          <line x1="310" y1="420" x2="310" y2="480" class="ink-path" stroke-width="1.2"/>
+          <path d="M310 420 Q320 410 330 415" class="ink-path" stroke-width="1"/>
+          <circle cx="333" cy="413" r="4" stroke="#2c1a0e" stroke-width="0.8" fill="#F3E7D1"/>
+        </g>
+
+        <!-- ── TEA STALL ── -->
+        <g stroke="#2c1a0e" stroke-width="1" fill="none" opacity="0.7">
+          <!-- Stall structure -->
+          <rect x="60" y="380" width="90" height="100" class="ink-path" stroke-width="1.2"/>
+          <!-- Roof / canopy -->
+          <path d="M50 380 L155 380 L150 365 L55 365 Z" class="ink-path" stroke-width="1.2"/>
+          <!-- Sign -->
+          <rect x="70" y="367" width="65" height="14" class="ink-path" stroke-width="0.8"/>
+          <text x="103" y="378" font-family="serif" font-size="7" fill="#832020" text-anchor="middle" opacity="0.9">চা</text>
+          <text x="103" y="387" font-family="serif" font-size="5.5" fill="#2c1a0e" text-anchor="middle" opacity="0.7">CHAA</text>
+          <!-- Door -->
+          <rect x="88" y="430" width="25" height="50" class="ink-path"/>
+          <!-- Window -->
+          <rect x="68" y="395" width="18" height="28" class="ink-path" stroke-width="0.7"/>
+          <rect x="120" y="395" width="18" height="28" class="ink-path" stroke-width="0.7"/>
+          <!-- Tea urns / vessels on counter -->
+          <ellipse cx="75" cy="428" rx="6" ry="8" class="ink-path" stroke-width="0.8"/>
+          <ellipse cx="92" cy="425" rx="8" ry="10" class="ink-path" stroke-width="0.9"/>
+          <ellipse cx="112" cy="428" rx="6" ry="8" class="ink-path" stroke-width="0.8"/>
+          <!-- Counter line -->
+          <line x1="62" y1="432" x2="148" y2="432" class="ink-path" stroke-width="1.2"/>
+          <!-- Steam from tea -->
+          <path d="M92 418 Q95 410 92 403" stroke="#2c1a0e" stroke-width="0.5" fill="none" opacity="0.4" class="ink-path"/>
+          <path d="M96 415 Q99 408 96 401" stroke="#2c1a0e" stroke-width="0.5" fill="none" opacity="0.3" class="ink-path"/>
+          <!-- Person silhouette -->
+          <circle cx="105" cy="410" r="5" class="ink-path" stroke-width="0.8"/>
+          <line x1="105" y1="415" x2="105" y2="435" class="ink-path" stroke-width="1"/>
+          <line x1="100" y1="420" x2="110" y2="420" class="ink-path"/>
+        </g>
+
+        <!-- ── YELLOW TAXI ── -->
+        <g stroke="#2c1a0e" stroke-width="1" opacity="0.75">
+          <!-- Taxi body -->
+          <path d="M160 510 L240 510 L245 490 L230 475 L175 475 L158 490 Z"
+                fill="#c8a835" fill-opacity="0.3" class="ink-path" stroke-width="1.2"/>
+          <!-- Taxi roof -->
+          <path d="M178 475 L183 460 L220 460 L228 475" class="ink-path" stroke-width="1"/>
+          <!-- Windows -->
+          <path d="M183 475 L186 463 L208 463 L212 475" class="ink-path" stroke-width="0.7"/>
+          <!-- Wheels -->
+          <circle cx="182" cy="512" r="9" class="ink-path" stroke-width="1.2" fill="none"/>
+          <circle cx="222" cy="512" r="9" class="ink-path" stroke-width="1.2" fill="none"/>
+          <circle cx="182" cy="512" r="4" class="ink-path" stroke-width="0.8"/>
+          <circle cx="222" cy="512" r="4" class="ink-path" stroke-width="0.8"/>
+          <!-- Taxi sign on roof -->
+          <rect x="192" y="455" width="22" height="8" class="ink-path" stroke-width="0.7"/>
+          <text x="203" y="462" font-family="serif" font-size="5" fill="#832020" text-anchor="middle">TAXI</text>
+          <!-- Door detail -->
+          <line x1="198" y1="476" x2="198" y2="508" class="ink-path" stroke-width="0.8"/>
+          <!-- Front grill -->
+          <line x1="242" y1="495" x2="248" y2="495" class="ink-path"/>
+          <line x1="242" y1="500" x2="248" y2="500" class="ink-path"/>
+          <!-- Headlight -->
+          <circle cx="247" cy="498" r="4" class="ink-path" stroke-width="0.8"/>
+        </g>
+
+        <!-- ── OLD TRAM ── -->
+        <g stroke="#2c1a0e" stroke-width="1" opacity="0.7">
+          <!-- Tram body main -->
+          <rect x="310" y="440" width="145" height="55" rx="2" class="ink-path" stroke-width="1.4"/>
+          <!-- Tram roof with rounded top -->
+          <path d="M315 440 L315 425 Q316 418 455 418 L455 440" class="ink-path" stroke-width="1.2"/>
+          <!-- Tram windows - upper deck -->
+          <rect x="322" y="422" width="22" height="16" class="ink-path" stroke-width="0.7"/>
+          <rect x="350" y="422" width="22" height="16" class="ink-path" stroke-width="0.7"/>
+          <rect x="378" y="422" width="22" height="16" class="ink-path" stroke-width="0.7"/>
+          <rect x="406" y="422" width="22" height="16" class="ink-path" stroke-width="0.7"/>
+          <rect x="434" y="422" width="16" height="16" class="ink-path" stroke-width="0.7"/>
+          <!-- Tram windows - lower body -->
+          <rect x="322" y="447" width="22" height="22" class="ink-path" stroke-width="0.7"/>
+          <rect x="350" y="447" width="22" height="22" class="ink-path" stroke-width="0.7"/>
+          <rect x="378" y="447" width="22" height="22" class="ink-path" stroke-width="0.7"/>
+          <rect x="406" y="447" width="22" height="22" class="ink-path" stroke-width="0.7"/>
+          <rect x="434" y="447" width="16" height="22" class="ink-path" stroke-width="0.7"/>
+          <!-- Tram entry door -->
+          <rect x="315" y="447" width="3" height="48" fill="#2c1a0e" fill-opacity="0.2" class="ink-path"/>
+          <!-- Wheels -->
+          <circle cx="345" cy="496" r="10" class="ink-path" stroke-width="1.2"/>
+          <circle cx="435" cy="496" r="10" class="ink-path" stroke-width="1.2"/>
+          <circle cx="345" cy="496" r="4" class="ink-path" stroke-width="0.8"/>
+          <circle cx="435" cy="496" r="4" class="ink-path" stroke-width="0.8"/>
+          <!-- Trolley pole -->
+          <line x1="385" y1="418" x2="385" y2="395" class="ink-path" stroke-width="0.8"/>
+          <line x1="385" y1="395" x2="430" y2="380" class="ink-path" stroke-width="0.7"/>
+          <!-- Tram track lines -->
+          <line x1="300" y1="506" x2="465" y2="506" class="ink-path" stroke-width="1.5"/>
+          <line x1="300" y1="510" x2="465" y2="510" class="ink-path" stroke-width="0.5"/>
+          <!-- Track ties -->
+          <line x1="305" y1="506" x2="305" y2="510" class="ink-path" stroke-width="2"/>
+          <line x1="325" y1="506" x2="325" y2="510" class="ink-path" stroke-width="2"/>
+          <line x1="345" y1="506" x2="345" y2="510" class="ink-path" stroke-width="2"/>
+          <line x1="365" y1="506" x2="365" y2="510" class="ink-path" stroke-width="2"/>
+          <line x1="385" y1="506" x2="385" y2="510" class="ink-path" stroke-width="2"/>
+          <line x1="405" y1="506" x2="405" y2="510" class="ink-path" stroke-width="2"/>
+          <line x1="425" y1="506" x2="425" y2="510" class="ink-path" stroke-width="2"/>
+          <line x1="445" y1="506" x2="445" y2="510" class="ink-path" stroke-width="2"/>
+          <line x1="460" y1="506" x2="460" y2="510" class="ink-path" stroke-width="2"/>
+          <!-- Tram sign on front -->
+          <rect x="313" y="430" width="6" height="10" class="ink-path" stroke-width="0.6"/>
+        </g>
+
+        <!-- ── CORNER TEA STALL (right) ── -->
+        <g stroke="#2c1a0e" stroke-width="0.9" fill="none" opacity="0.65">
+          <rect x="810" y="380" width="70" height="100" class="ink-path"/>
+          <path d="M805 380 L885 380 L880 365 L810 365 Z" class="ink-path"/>
+          <rect x="820" y="367" width="52" height="14" class="ink-path" stroke-width="0.7"/>
+          <text x="846" y="378" font-family="serif" font-size="7" fill="#832020" text-anchor="middle" opacity="0.9">চা</text>
+          <text x="846" y="387" font-family="serif" font-size="5.5" fill="#2c1a0e" text-anchor="middle" opacity="0.7">CHAA</text>
+          <rect x="828" y="430" width="22" height="50" class="ink-path"/>
+          <rect x="815" y="395" width="14" height="22" class="ink-path" stroke-width="0.6"/>
+          <rect x="852" y="395" width="14" height="22" class="ink-path" stroke-width="0.6"/>
+        </g>
+
+        <!-- ── DECORATIVE BIRDS ── -->
+        <g stroke="#2c1a0e" stroke-width="0.7" fill="none" opacity="0.35">
+          <path d="M500 120 Q510 114 520 120" class="ink-path"/>
+          <path d="M530 100 Q542 94 554 100" class="ink-path"/>
+          <path d="M565 130 Q573 125 581 130" class="ink-path"/>
+          <path d="M480 145 Q489 140 498 145" class="ink-path"/>
+          <path d="M600 110 Q608 105 616 110" class="ink-path"/>
+        </g>
+
+        <!-- ── ROAD / STREET ── -->
+        <g opacity="0.3">
+          <path d="M50 520 L880 520" stroke="#2c1a0e" stroke-width="2" class="ink-path"/>
+          <path d="M50 525 L880 525" stroke="#2c1a0e" stroke-width="0.5" class="ink-path"/>
+          <!-- Road dashes -->
+          <line x1="200" y1="523" x2="230" y2="523" stroke="#2c1a0e" stroke-width="1" class="ink-path"/>
+          <line x1="270" y1="523" x2="300" y2="523" stroke="#2c1a0e" stroke-width="1" class="ink-path"/>
+          <line x1="500" y1="523" x2="530" y2="523" stroke="#2c1a0e" stroke-width="1" class="ink-path"/>
+          <line x1="570" y1="523" x2="600" y2="523" stroke="#2c1a0e" stroke-width="1" class="ink-path"/>
+          <line x1="640" y1="523" x2="670" y2="523" stroke="#2c1a0e" stroke-width="1" class="ink-path"/>
+        </g>
+
+        <!-- ── FOREGROUND GIMON'S BRANDING ── -->
+        <g opacity="0.12">
+          <text x="530" y="390" font-family="serif" font-size="28" font-weight="900" fill="#832020" transform="rotate(-3,530,390)">GIMON'S</text>
+        </g>
+
+        <!-- ── INK WASH / SEPIA WASH BOTTOM ── -->
+        <rect x="0" y="500" width="900" height="200" fill="url(#groundWash)" opacity="0.15"/>
+        <defs>
+          <linearGradient id="groundWash" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8B7355" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#8B7355" stop-opacity="0.3"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     02 — KATHI ROLL
+     ════════════════════════════════════════════════════════ -->
+<section id="kathi-roll" aria-labelledby="kathi-roll-heading" class="section-grain">
+
+  <!-- Sidebar -->
+  <aside class="ch-sidebar sidebar-dark" aria-hidden="true">
+    <span class="ch-num">02</span>
+    <span class="ch-line"></span>
+    <span class="ch-name">Roll</span>
+  </aside>
+
+  <div class="roll-inner">
+    <!-- Text -->
+    <div class="roll-text">
+      <span class="dish-label">Fire Grilled</span>
+      <h2 id="kathi-roll-heading">KATHI<br>ROLL</h2>
+      <p>Fire grilled.<br>Wrapped by hand.<br>Rolled in Kolkata tradition.</p>
+      <a href="#visit" class="dark-cta" aria-label="Order Kathi Roll">
+        Order Now
+        <span class="cta-circle" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <!-- Visual -->
+    <div class="roll-visual">
+      <img
+        src="assets/images/kathi_roll.png"
+        alt="Gimon's signature Kathi Roll — fire-grilled tandoori chicken wrapped in fresh paratha"
+        class="roll-img"
+        loading="eager"
+      />
+      <!-- Steam -->
+      <div class="steam-group" aria-hidden="true">
+        <span class="steam-strand"></span>
+        <span class="steam-strand"></span>
+        <span class="steam-strand"></span>
+        <span class="steam-strand"></span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     03 — KOLKATA DUM BIRYANI
+     ════════════════════════════════════════════════════════ -->
+<section id="biryani" aria-labelledby="biryani-heading" class="section-grain">
+
+  <aside class="ch-sidebar sidebar-dark" aria-hidden="true">
+    <span class="ch-num">03</span>
+    <span class="ch-line"></span>
+    <span class="ch-name">Biryani</span>
+  </aside>
+
+  <div class="biryani-inner">
+    <div class="biryani-text">
+      <span class="dish-label">Slow Cooked</span>
+      <h2 id="biryani-heading">KOLKATA<br>DUM<br>BIRYANI</h2>
+      <p>Slow cooked.<br>Layered with love.<br>Timeless flavours.</p>
+      <a href="#visit" class="dark-cta" aria-label="Order Kolkata Dum Biryani">
+        Order Now
+        <span class="cta-circle" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="biryani-visual">
+      <div class="biryani-glow" aria-hidden="true"></div>
+      <!-- Real food photography for Kolkata Dum Biryani -->
+      <img
+        src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop"
+        alt="Gimon's signature Kolkata Dum Biryani with egg, potato, and fragrant saffron rice"
+        class="roll-img"
+        style="width: 100%; height: 100%; object-fit: cover; border-radius: 4px; filter: sepia(0.1) brightness(0.9);"
+        loading="lazy"
+      />
+      <!-- Steam -->
+      <div class="steam-group" aria-hidden="true">
+        <span class="steam-strand"></span>
+        <span class="steam-strand"></span>
+        <span class="steam-strand"></span>
+        <span class="steam-strand"></span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     04 — FISH CLASSICS
+     ════════════════════════════════════════════════════════ -->
+<section id="fish" aria-labelledby="fish-heading" class="section-grain">
+
+  <aside class="ch-sidebar sidebar-dark" aria-hidden="true">
+    <span class="ch-num">04</span>
+    <span class="ch-line"></span>
+    <span class="ch-name">Fish</span>
+  </aside>
+
+  <div class="fish-inner">
+    <div class="fish-text">
+      <span class="dish-label">From the Rivers</span>
+      <h2 id="fish-heading">FISH<br>CLASSICS</h2>
+      <p>From the rivers<br>to your plate.<br>Bengali on a Sunday.</p>
+      <a href="#visit" class="dark-cta" aria-label="Order Fish Classics">
+        Order Now
+        <span class="cta-circle" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="fish-visual">
+      <div class="fish-glow" aria-hidden="true"></div>
+      <!-- Real food photography for Bengali Fish Classics -->
+      <img
+        src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?q=80&w=800&auto=format&fit=crop"
+        alt="Traditional Bengali Mustard Fish Curry served in a metal bowl"
+        class="roll-img"
+        style="width: 100%; height: 100%; object-fit: cover; border-radius: 4px; filter: sepia(0.1) brightness(0.9);"
+        loading="lazy"
+      />
+      <!-- Steam -->
+      <div class="steam-group" aria-hidden="true">
+        <span class="steam-strand"></span>
+        <span class="steam-strand"></span>
+        <span class="steam-strand"></span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     05 — PACKAGING
+     ════════════════════════════════════════════════════════ -->
+<section id="packaging" aria-labelledby="packaging-heading">
+
+  <aside class="ch-sidebar sidebar-paper" aria-hidden="true">
+    <span class="ch-num">05</span>
+    <span class="ch-line"></span>
+    <span class="ch-name">Packaging</span>
+  </aside>
+
+  <div class="pkg-inner">
+    <div class="pkg-text">
+      <span class="dish-label">Thoughtfully Designed</span>
+      <h2 id="packaging-heading">PACKAGING<br>THAT<br>DESERVES<br>TO BE KEPT.</h2>
+      <p>Thoughtfully designed.</p>
+      <p>Sustainably made.</p>
+      <p>For you. For the city.</p>
+      <div class="pkg-nav-btns">
+        <button class="pkg-btn" aria-label="Previous packaging view">←</button>
+        <button class="pkg-btn" aria-label="Next packaging view">→</button>
+      </div>
+    </div>
+
+    <div class="pkg-visual">
+      <div class="pkg-box" id="pkg-box-3d" aria-label="Gimon's kraft paper packaging box">
+        <!-- SVG Packaging Box Illustration -->
+        <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg" class="pkg-box-img" aria-hidden="true">
+          <!-- Box shadow ground -->
+          <ellipse cx="250" cy="410" rx="160" ry="12" fill="#8B7355" opacity="0.15"/>
+
+          <!-- ── BOX BODY (kraft paper) ── -->
+          <!-- Main front face -->
+          <path d="M80 160 L80 360 L340 380 L340 180 Z" fill="#c8955a"/>
+          <!-- Kraft paper texture lines on front -->
+          <path d="M80 175 L340 193" stroke="#b07a40" stroke-width="0.5" opacity="0.4"/>
+          <path d="M80 195 L340 213" stroke="#b07a40" stroke-width="0.4" opacity="0.3"/>
+          <path d="M80 220 L340 238" stroke="#b07a40" stroke-width="0.4" opacity="0.3"/>
+          <path d="M80 250 L340 268" stroke="#b07a40" stroke-width="0.4" opacity="0.3"/>
+          <path d="M80 280 L340 298" stroke="#b07a40" stroke-width="0.4" opacity="0.3"/>
+          <path d="M80 310 L340 328" stroke="#b07a40" stroke-width="0.4" opacity="0.3"/>
+          <path d="M80 340 L340 358" stroke="#b07a40" stroke-width="0.4" opacity="0.3"/>
+          <!-- Vertical fold line -->
+          <line x1="200" y1="163" x2="200" y2="363" stroke="#a07030" stroke-width="0.8" opacity="0.35"/>
+
+          <!-- Top face (isometric) -->
+          <path d="M80 160 L220 130 L460 148 L340 178 Z" fill="#d8a570"/>
+          <!-- Top texture -->
+          <path d="M90 157 L220 128" stroke="#b88040" stroke-width="0.5" opacity="0.4"/>
+          <path d="M150 155 L290 126" stroke="#b88040" stroke-width="0.4" opacity="0.35"/>
+          <path d="M220 152 L360 123" stroke="#b88040" stroke-width="0.4" opacity="0.3"/>
+          <path d="M290 150 L430 121" stroke="#b88040" stroke-width="0.4" opacity="0.3"/>
+
+          <!-- Right side face -->
+          <path d="M340 178 L460 148 L460 348 L340 380 Z" fill="#a87040"/>
+          <!-- Right side shading -->
+          <path d="M350 182 L460 152" stroke="#905025" stroke-width="0.5" opacity="0.5"/>
+          <path d="M350 220 L460 190" stroke="#905025" stroke-width="0.4" opacity="0.4"/>
+          <path d="M350 260 L460 230" stroke="#905025" stroke-width="0.4" opacity="0.4"/>
+          <path d="M350 300 L460 270" stroke="#905025" stroke-width="0.4" opacity="0.4"/>
+          <path d="M350 340 L460 310" stroke="#905025" stroke-width="0.4" opacity="0.4"/>
+
+          <!-- ── BOX FLAP / LID (slightly open) ── -->
+          <path d="M80 160 L220 130 L220 118 L80 148 Z" fill="#e8b580" transform="rotate(-5,150,140)"/>
+          <path d="M220 118 L460 136 L460 148 L220 130 Z" fill="#f0c090" transform="rotate(-5,340,133)"/>
+
+          <!-- ── GIMON'S LOGO ON BOX ── -->
+          <!-- Logo block - red stamp -->
+          <g transform="translate(115, 215)">
+            <!-- Background stamp rectangle -->
+            <rect x="0" y="0" width="170" height="115" fill="none"/>
+            <!-- Bengali text -->
+            <text x="85" y="18" font-family="'Noto Sans Bengali',serif" font-size="11" font-weight="700"
+                  fill="#832020" text-anchor="middle" opacity="0.9">গিমনস</text>
+            <!-- GIMON'S main text -->
+            <text x="85" y="52" font-family="'Poppins',sans-serif" font-size="34" font-weight="900"
+                  fill="#832020" text-anchor="middle" letter-spacing="-1">GIMON'S</text>
+            <!-- Superscript R -->
+            <text x="164" y="28" font-family="sans-serif" font-size="9" fill="#832020" opacity="0.7">®</text>
+            <!-- Tagline -->
+            <text x="85" y="68" font-family="'Poppins',sans-serif" font-size="6" font-weight="500"
+                  fill="#832020" text-anchor="middle" letter-spacing="1.5" opacity="0.75">EKTU JHAAL. ONEKTA BHALOBASHA.</text>
+            <!-- Decorative line under text -->
+            <line x1="30" y1="73" x2="140" y2="73" stroke="#832020" stroke-width="0.7" opacity="0.5"/>
+            <!-- Small bengali subtext -->
+            <text x="85" y="88" font-family="'Noto Sans Bengali',serif" font-size="8" font-weight="400"
+                  fill="#832020" text-anchor="middle" opacity="0.6">আধুনিক বাংলা খাবার</text>
+            <!-- Stamp border decorative -->
+            <rect x="-5" y="-5" width="180" height="105" fill="none" stroke="#832020" stroke-width="0.8" opacity="0.2"
+                  stroke-dasharray="4 3"/>
+          </g>
+
+          <!-- ── TWINE / STRING ── -->
+          <path d="M80 265 Q210 275 340 280 Q400 282 460 275"
+                stroke="#8B6030" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M80 270 Q210 280 340 285 Q400 287 460 280"
+                stroke="#7a5020" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
+          <!-- Twine bow / knot -->
+          <g transform="translate(200,272)">
+            <path d="M0 0 Q-15 -8 -12 -18 Q-10 -25 0 -20 Q10 -25 12 -18 Q15 -8 0 0"
+                  fill="none" stroke="#8B6030" stroke-width="2"/>
+            <path d="M0 0 L-20 5" stroke="#8B6030" stroke-width="2"/>
+            <path d="M0 0 L20 5" stroke="#8B6030" stroke-width="2"/>
+          </g>
+
+          <!-- Box edges for 3D feel -->
+          <line x1="80" y1="160" x2="80" y2="360" stroke="#906030" stroke-width="1.5" opacity="0.6"/>
+          <line x1="340" y1="178" x2="340" y2="380" stroke="#7a4d20" stroke-width="1" opacity="0.5"/>
+
+          <!-- Wax seal detail (top) -->
+          <circle cx="335" cy="145" r="14" fill="#832020" opacity="0.7"/>
+          <circle cx="335" cy="145" r="11" fill="none" stroke="#F3E7D1" stroke-width="0.8" opacity="0.6"/>
+          <text x="335" y="149" font-family="serif" font-size="8" font-weight="700"
+                fill="#F3E7D1" text-anchor="middle" opacity="0.8">G</text>
+        </svg>
+      </div>
+
+      <!-- Bengali stamp decoration -->
+      <div class="pkg-stamp" aria-hidden="true">
+        কলকাতার<br>খাদ্য<br>প্রেমী
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     06 — CRAFT
+     ════════════════════════════════════════════════════════ -->
+<section id="craft" aria-labelledby="craft-heading">
+
+  <aside class="ch-sidebar sidebar-paper" aria-hidden="true">
+    <span class="ch-num">06</span>
+    <span class="ch-line"></span>
+    <span class="ch-name">Craft</span>
+  </aside>
+
+  <div class="craft-inner">
+    <h2 id="craft-heading">CRAFTED<br>BY HAND.<br>SERVED<br>WITH LOVE.</h2>
+
+    <div class="craft-strip">
+
+      <!-- 01 Prepared with Care -->
+      <div class="craft-item">
+        <div class="craft-frame">
+          <div class="craft-frame-inner">
+            <svg viewBox="0 0 200 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;height:100%">
+              <rect width="200" height="270" fill="#1a1208"/>
+              <!-- Hands with spices -->
+              <g stroke="#c8a055" stroke-width="1.2" fill="none" opacity="0.8">
+                <path d="M70 200 Q75 170 80 150 Q85 130 90 180"/>
+                <path d="M90 200 Q93 168 95 145 Q98 125 103 175"/>
+                <path d="M108 200 Q112 170 114 148 Q117 128 120 178"/>
+                <path d="M123 200 Q126 172 128 152 Q130 133 134 182"/>
+                <path d="M136 198 Q139 174 140 155 Q142 138 145 182"/>
+                <!-- Palm -->
+                <path d="M68 205 Q70 215 75 220 Q100 235 140 228 Q148 222 148 210 Q145 202 140 200"/>
+                <path d="M68 205 Q65 195 68 185 Q70 175 72 200"/>
+                <!-- Spice pile in hands -->
+                <ellipse cx="108" cy="175" rx="30" ry="12" fill="#832020" opacity="0.5"/>
+                <!-- Individual spice dots -->
+                <circle cx="95" cy="172" r="2" fill="#d4891f" opacity="0.7"/>
+                <circle cx="103" cy="169" r="1.5" fill="#d4891f" opacity="0.6"/>
+                <circle cx="112" cy="170" r="2.5" fill="#832020" opacity="0.7"/>
+                <circle cx="120" cy="172" r="1.8" fill="#6A6B3E" opacity="0.6"/>
+              </g>
+              <!-- Warm light glow -->
+              <radial-gradient id="warmGlow1">
+                <stop offset="0%" stop-color="#d4891f" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#1a1208" stop-opacity="0"/>
+              </radial-gradient>
+            </svg>
+          </div>
+        </div>
+        <span class="craft-step-label">Prepared<br>with care</span>
+      </div>
+
+      <!-- 02 Rolled by Hand -->
+      <div class="craft-item">
+        <div class="craft-frame">
+          <div class="craft-frame-inner">
+            <svg viewBox="0 0 200 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;height:100%">
+              <rect width="200" height="270" fill="#16100a"/>
+              <!-- Rolling pin + dough -->
+              <g stroke="#c8a055" stroke-width="1.2" fill="none" opacity="0.85">
+                <!-- Dough circle -->
+                <ellipse cx="100" cy="170" rx="65" ry="40" fill="#e8c878" fill-opacity="0.3" stroke="#c8a055"/>
+                <!-- Rolling pin body -->
+                <rect x="30" y="130" width="140" height="22" rx="11" fill="#8B6030" fill-opacity="0.5" stroke="#c8a055" stroke-width="1.5"/>
+                <!-- Rolling pin handles -->
+                <rect x="15" y="128" width="15" height="26" rx="7" fill="#6B4010" fill-opacity="0.6" stroke="#c8a055"/>
+                <rect x="170" y="128" width="15" height="26" rx="7" fill="#6B4010" fill-opacity="0.6" stroke="#c8a055"/>
+                <!-- Hands on handles -->
+                <path d="M10 138 Q8 130 15 128 Q18 128 18 132"/>
+                <path d="M190 138 Q192 130 185 128 Q182 128 182 132"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <span class="craft-step-label">Rolled<br>by hand</span>
+      </div>
+
+      <!-- 03 Cooked to Perfection -->
+      <div class="craft-item">
+        <div class="craft-frame">
+          <div class="craft-frame-inner">
+            <svg viewBox="0 0 200 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;height:100%">
+              <rect width="200" height="270" fill="#120e06"/>
+              <!-- Tawa / griddle with fire -->
+              <ellipse cx="100" cy="200" rx="70" ry="18" fill="#2a1a08" stroke="#6B4010" stroke-width="1.5"/>
+              <ellipse cx="100" cy="196" rx="65" ry="14" fill="#3d2008"/>
+              <!-- Fire flames -->
+              <g fill="none" opacity="0.8">
+                <path d="M70 195 Q72 175 80 165 Q85 180 82 195" fill="#e05010" fill-opacity="0.7"/>
+                <path d="M82 195 Q86 170 95 155 Q100 170 98 195" fill="#d08020" fill-opacity="0.7"/>
+                <path d="M95 195 Q100 162 108 148 Q115 163 112 195" fill="#e05010" fill-opacity="0.6"/>
+                <path d="M108 195 Q115 170 122 157 Q128 172 125 195" fill="#c04010" fill-opacity="0.7"/>
+                <path d="M122 195 Q128 178 135 168 Q138 180 136 195" fill="#d07010" fill-opacity="0.6"/>
+                <!-- Inner brighter flames -->
+                <path d="M88 192 Q92 175 97 165 Q101 176 100 192" fill="#f0a010" fill-opacity="0.5"/>
+                <path d="M103 190 Q108 172 114 162 Q117 174 116 190" fill="#f08010" fill-opacity="0.4"/>
+              </g>
+              <!-- Food on tawa -->
+              <ellipse cx="100" cy="196" rx="45" ry="10" fill="#c8702a" opacity="0.7"/>
+              <!-- Grill marks -->
+              <line x1="75" y1="194" x2="80" y2="198" stroke="#2a1008" stroke-width="2" opacity="0.5"/>
+              <line x1="85" y1="192" x2="90" y2="196" stroke="#2a1008" stroke-width="2" opacity="0.5"/>
+              <line x1="95" y1="192" x2="100" y2="196" stroke="#2a1008" stroke-width="2" opacity="0.5"/>
+              <line x1="105" y1="192" x2="110" y2="196" stroke="#2a1008" stroke-width="2" opacity="0.5"/>
+              <line x1="115" y1="193" x2="120" y2="197" stroke="#2a1008" stroke-width="2" opacity="0.5"/>
+              <!-- Smoke / steam up -->
+              <path d="M100 185 Q106 168 98 152" stroke="rgba(255,255,255,0.1)" stroke-width="2.5" fill="none">
+                <animate attributeName="opacity" values="0;0.6;0" dur="2.5s" repeatCount="indefinite"/>
+              </path>
+              <path d="M115 183 Q122 165 113 149" stroke="rgba(255,255,255,0.08)" stroke-width="2" fill="none">
+                <animate attributeName="opacity" values="0;0.5;0" dur="3s" begin="0.7s" repeatCount="indefinite"/>
+              </path>
+            </svg>
+          </div>
+        </div>
+        <span class="craft-step-label">Cooked to<br>perfection</span>
+      </div>
+
+      <!-- 04 Wrapped with Music -->
+      <div class="craft-item">
+        <div class="craft-frame">
+          <div class="craft-frame-inner">
+            <svg viewBox="0 0 200 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;height:100%">
+              <rect width="200" height="270" fill="#14100a"/>
+              <!-- Kathi roll being wrapped -->
+              <g opacity="0.9">
+                <!-- Paratha / wrapper -->
+                <ellipse cx="100" cy="175" rx="55" ry="28" fill="#d4a050" fill-opacity="0.4" stroke="#c8a055" stroke-width="1.2"/>
+                <!-- Roll being formed -->
+                <path d="M75 165 Q100 155 125 165 Q130 175 125 190 Q100 200 75 190 Q70 180 75 165Z"
+                      fill="#c8702a" fill-opacity="0.5" stroke="#a85020" stroke-width="1"/>
+                <!-- Wrapping motion lines -->
+                <path d="M60 170 Q55 165 52 172 Q55 178 60 175" stroke="#c8a055" stroke-width="0.8" fill="none" opacity="0.5"/>
+                <path d="M140 170 Q145 165 148 172 Q145 178 140 175" stroke="#c8a055" stroke-width="0.8" fill="none" opacity="0.5"/>
+                <!-- Hands wrapping -->
+                <path d="M45 185 Q50 165 65 162 Q70 170 65 185" stroke="#c8a055" stroke-width="1.2" fill="none" opacity="0.7"/>
+                <path d="M155 185 Q150 165 135 162 Q130 170 135 185" stroke="#c8a055" stroke-width="1.2" fill="none" opacity="0.7"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <span class="craft-step-label">Wrapped<br>with music</span>
+      </div>
+
+      <!-- 05 Served with Love -->
+      <div class="craft-item">
+        <div class="craft-frame">
+          <div class="craft-frame-inner">
+            <svg viewBox="0 0 200 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;height:100%">
+              <rect width="200" height="270" fill="#100e08"/>
+              <!-- Hands serving plate -->
+              <g opacity="0.85">
+                <!-- Serving plate -->
+                <ellipse cx="100" cy="180" rx="60" ry="16" fill="#2a2a2a" stroke="#c8a055" stroke-width="1.2"/>
+                <ellipse cx="100" cy="176" rx="55" ry="12" fill="#1a1a1a" stroke="#c8a055" stroke-width="0.8"/>
+                <!-- Food on plate - kathi roll -->
+                <path d="M65 172 Q100 162 135 172 Q140 177 135 185 Q100 192 65 185 Q60 180 65 172Z"
+                      fill="#c8702a" fill-opacity="0.7" stroke="#a85020" stroke-width="0.8"/>
+                <!-- Green chillies garnish -->
+                <path d="M80 170 Q85 163 90 168" stroke="#1a7a1a" stroke-width="1.5" fill="none"/>
+                <path d="M110 170 Q115 163 120 168" stroke="#1a7a1a" stroke-width="1.5" fill="none"/>
+                <!-- Onion rings -->
+                <ellipse cx="100" cy="174" rx="8" ry="3" fill="none" stroke="#c8a0c8" stroke-width="1" opacity="0.7"/>
+                <!-- Hands holding plate -->
+                <path d="M55 190 Q58 200 65 205 Q100 215 135 205 Q142 200 145 190" stroke="#c8a055" stroke-width="1.5" fill="none"/>
+                <path d="M50 195 Q48 185 55 190" stroke="#c8a055" stroke-width="1.2" fill="none"/>
+                <path d="M150 195 Q152 185 145 190" stroke="#c8a055" stroke-width="1.2" fill="none"/>
+                <!-- Gimon's packaging wrapper visible -->
+                <text x="100" y="180" font-family="serif" font-size="6" fill="#832020"
+                      text-anchor="middle" opacity="0.5">GIMON'S</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <span class="craft-step-label">Served<br>with love</span>
+      </div>
+
+    </div><!-- .craft-strip -->
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     07 — BRAND STORY
+     ════════════════════════════════════════════════════════ -->
+<section id="story" aria-labelledby="story-heading" class="section-grain">
+
+  <aside class="ch-sidebar sidebar-dark" aria-hidden="true">
+    <span class="ch-num">07</span>
+    <span class="ch-line"></span>
+    <span class="ch-name">Story</span>
+  </aside>
+
+  <div class="story-inner">
+    <div class="story-text">
+      <span class="dish-label">Our Heritage</span>
+      <h2 id="story-heading">FROM<br>KOLKATA.<br>WITH<br>LOVE.</h2>
+      <blockquote class="story-quote">
+        পুরনো রেসিপি। সৎ স্বাদ।<br>
+        প্রজন্মের পর প্রজন্ম।<br>
+        আজকের জন্য। গতকালকে স্মরণ করে।
+      </blockquote>
+      <p class="story-body">
+        Old recipes. Honest flavours.<br>
+        Passed down through generations.<br>
+        Made for today. Remembering<br>
+        the taste of home.
+      </p>
+    </div>
+
+    <div class="story-photos">
+      <!-- Main wide photo -->
+      <div class="story-pic">
+        <div class="story-pic-inner" style="width:100%; height:100%;">
+          <img
+            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop"
+            alt="Warm inviting atmosphere of a heritage cafe"
+            style="width:100%; height:100%; object-fit:cover; filter: sepia(0.3) contrast(1.1) brightness(0.85);"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- Small photo 1 -->
+      <div class="story-pic">
+        <div class="story-pic-inner" style="width:100%; height:100%;">
+          <img
+            src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=800&auto=format&fit=crop"
+            alt="Handcrafting recipes in the kitchen"
+            style="width:100%; height:100%; object-fit:cover; filter: sepia(0.3) contrast(1.1) brightness(0.85);"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- Small photo 2 -->
+      <div class="story-pic">
+        <div class="story-pic-inner" style="width:100%; height:100%;">
+          <img
+            src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop"
+            alt="Sharing a warm comfort meal"
+            style="width:100%; height:100%; object-fit:cover; filter: sepia(0.3) contrast(1.1) brightness(0.85);"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     08 — REVIEWS
+     ════════════════════════════════════════════════════════ -->
+<section id="reviews" class="section-grain" aria-labelledby="reviews-heading" style="padding: 100px 5vw; background: #2c1a0e; color: #F3E7D1; position: relative;">
+  <div style="max-width: 1200px; margin: 0 auto; position: relative; z-index: 2;">
+    <div style="text-align: center; margin-bottom: 60px;">
+      <h2 id="reviews-heading" style="font-size: clamp(2rem, 5vw, 3.5rem); font-family: serif; margin-bottom: 15px; font-weight: 900; line-height: 1;">WHAT OUR GUESTS SAY</h2>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.2rem;">
+        <span style="color: #fbbc04;">★★★★★</span>
+        <span style="opacity: 0.9;">4.9 on Google (77 Reviews)</span>
+      </div>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+      <!-- Review 1 -->
+      <div style="background: rgba(243, 231, 209, 0.05); padding: 40px; border-radius: 8px; border: 1px solid rgba(243, 231, 209, 0.1); backdrop-filter: blur(10px);">
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+          <div style="width: 48px; height: 48px; border-radius: 50%; background: #832020; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem;">P</div>
+          <div>
+            <div style="font-weight: 600; font-size: 1.1rem;">Prashant Jha</div>
+            <div style="color: #fbbc04; font-size: 0.9rem; margin-top: 2px;">★★★★★</div>
+          </div>
+        </div>
+        <p style="font-style: italic; opacity: 0.9; line-height: 1.6; font-size: 1.05rem;">"Today I visited what is easily one of the best Bengali restaurants in Greater Noida—or should I say, I found a little Kolkata right here in the city! The vibe, the atmosphere, and the overall experience instantly reminded me of my..."</p>
+      </div>
+      
+      <!-- Review 2 -->
+      <div style="background: rgba(243, 231, 209, 0.05); padding: 40px; border-radius: 8px; border: 1px solid rgba(243, 231, 209, 0.1); backdrop-filter: blur(10px);">
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+          <div style="width: 48px; height: 48px; border-radius: 50%; background: #c8a835; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; color: #2c1a0e;">W</div>
+          <div>
+            <div style="font-weight: 600; font-size: 1.1rem;">Wanshika Todi</div>
+            <div style="color: #fbbc04; font-size: 0.9rem; margin-top: 2px;">★★★★★</div>
+          </div>
+        </div>
+        <p style="font-style: italic; opacity: 0.9; line-height: 1.6; font-size: 1.05rem;">"Randomly visited a small café in Greater Noida to try their Golden Prawn Fry, and trust me, it was so delicious that I couldn't resist ordering it a second time!..."</p>
+      </div>
+
+      <!-- Review 3 -->
+      <div style="background: rgba(243, 231, 209, 0.05); padding: 40px; border-radius: 8px; border: 1px solid rgba(243, 231, 209, 0.1); backdrop-filter: blur(10px);">
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+          <div style="width: 48px; height: 48px; border-radius: 50%; background: #6b8e23; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem;">A</div>
+          <div>
+            <div style="font-weight: 600; font-size: 1.1rem;">Arnav Verma</div>
+            <div style="color: #fbbc04; font-size: 0.9rem; margin-top: 2px;">★★★★★</div>
+          </div>
+        </div>
+        <p style="font-style: italic; opacity: 0.9; line-height: 1.6; font-size: 1.05rem;">"Must Try Kolkata Style Kathi Roll ♥️ I enjoyed each bite of it honestly Waiting to try all dishes 😀🍛..."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     09 — VISIT
+     ════════════════════════════════════════════════════════ -->
+<section id="visit" aria-labelledby="visit-heading">
+
+  <aside class="ch-sidebar sidebar-paper" aria-hidden="true">
+    <span class="ch-num">08</span>
+    <span class="ch-line"></span>
+    <span class="ch-name">Visit</span>
+  </aside>
+
+  <div class="visit-inner">
+    <!-- Text -->
+    <div class="visit-text">
+      <span class="dish-label">A Small Café</span>
+      <h2 id="visit-heading">COME<br>EAT<br>WITH US.</h2>
+      <p>A small café.<br>Big in flavour.<br>Always Kolkata.</p>
+    </div>
+
+    <!-- Map / Storefront illustration -->
+    <div class="visit-map-frame" aria-label="Gimon's Café storefront">
+      <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%" aria-hidden="true">
+        <!-- Map background -->
+        <rect width="320" height="320" fill="#1a1a1a"/>
+        <!-- Map grid lines - streets -->
+        <g stroke="#2a2a2a" stroke-width="1" opacity="0.6">
+          <line x1="0" y1="80" x2="320" y2="80"/>
+          <line x1="0" y1="160" x2="320" y2="160"/>
+          <line x1="0" y1="240" x2="320" y2="240"/>
+          <line x1="80" y1="0" x2="80" y2="320"/>
+          <line x1="160" y1="0" x2="160" y2="320"/>
+          <line x1="240" y1="0" x2="240" y2="320"/>
+        </g>
+        <!-- Road fills -->
+        <rect x="70" y="0" width="20" height="320" fill="#222" opacity="0.5"/>
+        <rect x="0" y="70" width="320" height="20" fill="#222" opacity="0.5"/>
+        <rect x="150" y="0" width="20" height="320" fill="#222" opacity="0.5"/>
+        <rect x="0" y="150" width="320" height="20" fill="#222" opacity="0.5"/>
+        <rect x="230" y="0" width="20" height="320" fill="#222" opacity="0.5"/>
+        <rect x="0" y="230" width="320" height="20" fill="#222" opacity="0.5"/>
+
+        <!-- Building blocks -->
+        <rect x="0" y="0" width="68" height="68" fill="#252015" opacity="0.8"/>
+        <rect x="92" y="0" width="56" height="68" fill="#1e1a12" opacity="0.8"/>
+        <rect x="172" y="0" width="56" height="68" fill="#252015" opacity="0.8"/>
+        <rect x="252" y="0" width="68" height="68" fill="#1e1a12" opacity="0.8"/>
+        <rect x="0" y="92" width="68" height="56" fill="#252015" opacity="0.8"/>
+        <rect x="252" y="92" width="68" height="56" fill="#1e1a12" opacity="0.8"/>
+        <rect x="0" y="172" width="68" height="56" fill="#1e1a12" opacity="0.8"/>
+        <rect x="252" y="172" width="68" height="56" fill="#252015" opacity="0.8"/>
+        <rect x="0" y="252" width="68" height="68" fill="#252015" opacity="0.8"/>
+        <rect x="92" y="252" width="56" height="68" fill="#1e1a12" opacity="0.8"/>
+        <rect x="172" y="252" width="56" height="68" fill="#252015" opacity="0.8"/>
+        <rect x="252" y="252" width="68" height="68" fill="#1e1a12" opacity="0.8"/>
+        <!-- Center block highlighted (Gimon's location) -->
+        <rect x="92" y="92" width="136" height="136" fill="#2a200e" stroke="#832020" stroke-width="1.5"/>
+
+        <!-- Gimon's café marker -->
+        <g transform="translate(160,160)">
+          <!-- Marker shadow -->
+          <ellipse cx="0" cy="20" rx="10" ry="4" fill="#832020" opacity="0.3"/>
+          <!-- Marker pin -->
+          <path d="M0,-25 Q18,-25 18,-8 Q18,5 0,20 Q-18,5 -18,-8 Q-18,-25 0,-25Z" fill="#832020"/>
+          <!-- Inner circle -->
+          <circle cx="0" cy="-8" r="7" fill="#F3E7D1"/>
+          <!-- Logo G -->
+          <text x="0" y="-4" font-family="serif" font-size="9" font-weight="900" fill="#832020" text-anchor="middle">G</text>
+          <!-- Pulse ring animation -->
+          <circle cx="0" cy="-8" r="8" fill="none" stroke="#832020" stroke-width="1.5" opacity="0.4">
+            <animate attributeName="r" values="8;22;8" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+
+        <!-- Street labels -->
+        <text x="90" y="65" font-family="sans-serif" font-size="6" fill="#F3E7D1" opacity="0.25" transform="rotate(90,90,65)">TECH ZONE IV</text>
+        <text x="150" y="130" font-family="sans-serif" font-size="5" fill="#832020" opacity="0.5" text-anchor="middle">LG-37 AMRAPALI VALLEY</text>
+
+        <!-- Map compass -->
+        <g transform="translate(290,290)" opacity="0.4">
+          <circle cx="0" cy="0" r="14" fill="none" stroke="#F3E7D1" stroke-width="0.8"/>
+          <text x="0" y="-6" font-family="sans-serif" font-size="6" fill="#F3E7D1" text-anchor="middle" font-weight="700">N</text>
+          <line x1="0" y1="-2" x2="0" y2="-10" stroke="#F3E7D1" stroke-width="1"/>
+          <line x1="0" y1="2" x2="0" y2="8" stroke="#F3E7D1" stroke-width="0.5"/>
+          <line x1="-8" y1="0" x2="8" y2="0" stroke="#F3E7D1" stroke-width="0.5"/>
+        </g>
+
+        <!-- Gimon's label on map -->
+        <rect x="115" y="135" width="90" height="28" fill="#832020" opacity="0.9" rx="1"/>
+        <text x="160" y="147" font-family="'Poppins',sans-serif" font-size="8" font-weight="900" fill="#F3E7D1" text-anchor="middle">GIMON'S</text>
+        <text x="160" y="159" font-family="sans-serif" font-size="5" fill="#F3E7D1" text-anchor="middle" opacity="0.8">CAFÉ · GR. NOIDA</text>
+      </svg>
+    </div>
+
+    <!-- Info block -->
+    <div class="visit-info-block">
+      <div class="visit-info-item">
+        <h4>Gimon's Café</h4>
+        <p>Shop LG-37, Amrapali Leisure Valley<br>Tech Zone IV, Greater Noida 201318</p>
+      </div>
+      <div class="visit-info-item">
+        <h4>Open Everyday</h4>
+        <p>12:30 PM — 12:00 AM</p>
+      </div>
+      <div class="visit-info-item">
+        <h4>Order & Reservation</h4>
+        <a href="tel:+917896272186" class="visit-btn" aria-label="Call Gimon's Greater Noida">
+          Call: +91 78962 72186 ↗
+        </a>
+      </div>
+      <div class="visit-info-item">
+        <span class="map-pin" aria-hidden="true">📍</span>
+        <p style="font-size:0.7rem;color:var(--col-red);font-weight:600;">
+          <a href="https://maps.google.com/?q=Gimon%27s+Amrapali+Leisure+Valley+Tech+Zone+IV+Greater+Noida" target="_blank" rel="noopener"
+             style="color:inherit;text-decoration:underline;text-underline-offset:3px;">
+            View on Google Maps
+          </a>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════════════════════ -->
+<footer id="footer" role="contentinfo" aria-label="Gimon's footer">
+  <div class="footer-wrap">
+    <div class="footer-grid">
+
+      <!-- Brand column -->
+      <div class="f-brand">
+        <span class="f-bengali">গিমনস</span>
+        <span class="f-name">GIMON'S</span>
+        <span class="f-tagline-en">Ektu Jhaal. Onekta Bhalobasha.</span>
+        <p class="f-desc">
+          আধুনিক বাংলা খাবার।<br>
+          পুরনো রেসিপি, নতুন ভালোবাসা।<br>
+          কলকাতা থেকে সরাসরি আপনার কাছে।
+        </p>
+        <div class="f-social">
+          <a href="https://www.instagram.com/_gimons/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://gimons.tezikaro.com/store" target="_blank" rel="noopener" aria-label="Order Online">ORD</a>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <nav class="f-col" aria-label="Quick links">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#kathi-roll">Kathi Roll</a></li>
+          <li><a href="#biryani">Biryani</a></li>
+          <li><a href="#fish">Fish Classics</a></li>
+          <li><a href="#craft">Our Craft</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#visit">Visit Us</a></li>
+        </ul>
+      </nav>
+
+      <!-- Connect -->
+      <div class="f-col">
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="https://www.instagram.com/_gimons/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://gimons.tezikaro.com/store" target="_blank" rel="noopener">Order Online</a></li>
+          <li><a href="tel:+917896272186">Call Café</a></li>
+        </ul>
+      </div>
+
+      <!-- Help -->
+      <div class="f-col">
+        <h5>Address</h5>
+        <p style="font-size:0.75rem;line-height:1.6;color:rgba(250,246,239,0.7);margin-top:0.5rem;">
+          Shop LG-37,<br>
+          Amrapali Leisure Valley,<br>
+          Greater Noida, UP 201318
+        </p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p class="f-copyright">© 2024 Gimon's Co. All rights reserved.</p>
+      <nav class="f-legal" aria-label="Legal links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Decorative Bengali stamp -->
+  <div style="position:absolute;right:3rem;top:50%;transform:translateY(-50%) rotate(8deg);
+               width:80px;height:80px;border-radius:50%;border:2px solid rgba(131,32,32,0.35);
+               display:flex;flex-direction:column;align-items:center;justify-content:center;
+               font-size:0.38rem;letter-spacing:0.1em;text-transform:uppercase;
+               color:rgba(131,32,32,0.35);font-weight:700;text-align:center;line-height:1.5;" aria-hidden="true">
+    MADE WITH<br>LOVE<br>KOLKATA
+  </div>
+
+</footer>
+
+<!-- ════════════════════════════════════════════════════════
+     SCRIPTS
+     ════════════════════════════════════════════════════════ -->
+<script src="js/main.js"></script>
+
+</body>
+</html>
